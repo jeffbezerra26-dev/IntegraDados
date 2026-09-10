@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crie tabelas sob medida e exporte seus dados para Excel ou PDF.">
+    <title>Integra Dados | Gestão de informações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section id="auth-screen" class="auth-screen" aria-label="Autenticação">
+        <div class="auth-card">
+            <div class="brand auth-brand"><span class="brand-mark">I</span><span>integra <span class="brand-dot">dados</span></span></div>
+            <p class="section-kicker">Workspace seguro</p>
+            <h1 id="auth-title">Entre para continuar.</h1>
+            <p id="auth-description">Salve seus workspaces e dados com segurança no SQLite.</p>
+            <form id="auth-form">
+                <label id="auth-name-label" class="field-label hidden" for="auth-name">Seu nome</label>
+                <input id="auth-name" class="text-input hidden" type="text" placeholder="Seu nome">
+                <label class="field-label" for="auth-email">E-mail</label>
+                <input id="auth-email" class="text-input" type="email" placeholder="voce@exemplo.com" required>
+                <label class="field-label" for="auth-password">Senha</label>
+                <input id="auth-password" class="text-input" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
+                <p id="auth-error" class="auth-error" role="alert"></p>
+                <button id="auth-submit" class="primary-button" type="submit">Entrar</button>
+            </form>
+            <button id="auth-toggle" class="auth-toggle" type="button">Ainda não tenho uma conta</button>
+        </div>
+    </section>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#" aria-label="Integra Dados início">
+                <span class="brand-mark">I</span>
+                <span>integra <span class="brand-dot">dados</span></span>
+            </a>
+            <div class="sidebar-rule"></div>
+            <p class="eyebrow">Workspace</p>
+            <div class="workspace-switcher">
+                <select id="workspace-select" aria-label="Selecionar workspace"></select>
+                <div class="workspace-actions"><button id="new-workspace" type="button">+ Novo</button><button id="delete-workspace" type="button" aria-label="Excluir workspace">×</button></div>
+            </div>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a class="nav-item active" href="#workspace"><span class="nav-icon">▦</span> Meu workspace</a>
+                <a id="how-it-works-link" class="nav-item" href="#how-it-works"><span class="nav-icon">✦</span> Como funciona</a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-icon">↗</span>
+                <p>Monte sua estrutura uma vez. Organize tudo em poucos cliques.</p>
+            </div>
+            <div class="sidebar-footer">
+                <button id="sidebar-profile-button" class="avatar" type="button" aria-label="Abrir perfil">JD</button>
+                <div><strong>Ambiente institucional</strong><small>Área de trabalho</small></div>
+                <div class="more-menu-wrap"><button id="more-menu-button" class="icon-button" type="button" aria-label="Mais opções" aria-expanded="false">···</button><div id="more-menu" class="more-menu" hidden><button id="backup-data" type="button">↓ Exportar backup</button><button id="restore-backup" type="button">↑ Importar backup</button><button id="reload-data" type="button">↻ Recarregar dados</button><button id="menu-delete-workspace" type="button" class="menu-danger">× Excluir workspace</button></div><input id="backup-file" type="file" accept=".json,application/json" hidden></div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="workspace">
+            <section id="empty-workspace" class="empty-workspace-screen" aria-live="polite">
+                <div class="empty-workspace-mark">I</div>
+                <p class="section-kicker">Workspace vazio</p>
+                <h1>Nenhum workspace encontrado.</h1>
+                <p>Crie um workspace para começar a organizar seus dados e automações.</p>
+                <button id="empty-create-workspace" class="primary-button" type="button"><span>+</span> Criar workspace</button>
+            </section>
+            <header class="topbar">
+                <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Nova automação</strong></div>
+                <div class="top-actions">
+                    <span class="save-status"><i></i> Salvo localmente</span>
+                    <button id="undo-action" class="top-action-button" type="button" disabled>↶ Desfazer</button>
+                    <button id="redo-action" class="top-action-button" type="button" disabled>↷ Refazer</button>
+                    <button id="profile-button" class="avatar avatar-small" type="button" aria-label="Abrir perfil">JD</button>
+                </div>
+            </header>
+
+            <section class="page-intro">
+                <div>
+                    <p class="section-kicker">Construtor de dados <span>•</span> 01</p>
+                    <h1>Organize o que importa.</h1>
+                    <p class="intro-copy">Defina os campos da sua tabela, adicione informações e exporte um resultado pronto para compartilhar.</p>
+                </div>
+                <div class="intro-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+            </section>
+
+            <section class="builder-grid">
+                <div class="panel setup-panel">
+                    <div class="panel-heading">
+                        <div class="step-number">01</div>
+                        <div><h2>Identidade da tabela</h2><p>Dê um nome para este conjunto de dados.</p></div>
+                    </div>
+                    <label class="field-label" for="table-title">Título da tabela</label>
+                    <input id="table-title" class="text-input" type="text" value="Minha lista de dados" placeholder="Ex.: Controle de estoque">
+                    <div class="title-preview"><span class="preview-symbol">✦</span><div><small>Prévia</small><strong id="title-preview">Minha lista de dados</strong></div></div>
+                    <div class="template-row"><select id="template-select" class="select-input" aria-label="Modelo pronto"><option value="">Usar um modelo pronto...</option><option value="tasks">Tarefas</option><option value="clients">Clientes</option><option value="inventory">Estoque</option><option value="finance">Financeiro</option><option value="projects">Projetos</option><option value="schedule">Agenda</option></select><button id="apply-template" class="secondary-button" type="button">Aplicar</button></div>
+                </div>
+
+                <div class="panel fields-panel">
+                    <div class="panel-heading">
+                        <div class="step-number">02</div>
+                        <div><h2>Escolha seus campos</h2><p>Adicione apenas as informações que precisa.</p></div>
+                    </div>
+                    <div class="field-adder">
+                        <input id="field-name" class="text-input" type="text" placeholder="Nome do novo campo" maxlength="35">
+                        <select id="field-type" class="select-input" aria-label="Tipo do campo">
+                            <option value="text">Texto</option>
+                            <option value="number">Número</option>
+                            <option value="date">Data</option>
+                            <option value="time">Hora</option>
+                            <option value="datetime-local">Data e hora</option>
+                            <option value="currency">Moeda</option>
+                            <option value="percent">Porcentagem</option>
+                            <option value="email">E-mail</option>
+                            <option value="tel">Telefone</option>
+                            <option value="url">URL</option>
+                            <option value="checkbox">Sim / Não</option>
+                            <option value="select">Lista de opções</option>
+                            <option value="textarea">Texto longo</option>
+                            <option value="file">Arquivo</option>
+                            <option value="color">Cor</option>
+                            <option value="location">Localização</option>
+                        </select>
+                        <button id="add-field" class="primary-button" type="button"><span>+</span> Adicionar</button>
+                    </div>
+                    <div id="field-list" class="field-list" aria-live="polite"></div>
+                    <p id="field-helper" class="helper-text">Você pode adicionar quantos campos quiser e arrastar para reorganizar.</p>
+                </div>
+            </section>
+
+            <section class="dashboard-grid" id="dashboard" aria-label="Resumo dos dados"><div class="dashboard-stat"><small>Registros</small><strong id="dashboard-records">0</strong><span>na tabela atual</span></div><div class="dashboard-stat"><small>Campos</small><strong id="dashboard-fields">0</strong><span>colunas configuradas</span></div><div class="dashboard-stat chart-stat"><div><small>Preenchimento</small><strong id="dashboard-completion">0%</strong></div><div id="completion-chart" class="completion-chart"></div></div></section>
+
+            <section class="panel records-panel" id="records">
+                <div class="records-heading">
+                    <div class="panel-heading compact-heading">
+                        <div class="step-number">03</div>
+                        <div><h2>Seus registros</h2><p>Preencha os dados e acompanhe sua coleção.</p></div>
+                    </div>
+                    <div class="export-actions">
+                        <label class="secondary-button import-button"><span>↑</span> Importar<input id="import-file" type="file" accept=".csv,.xlsx,.xls" hidden></label>
+                        <button id="export-excel" class="secondary-button" type="button"><span class="excel-icon">X</span> Excel</button>
+                        <button id="export-pdf" class="secondary-button" type="button"><span class="pdf-icon">P</span> PDF</button>
+                    </div>
+                </div>
+                <div class="table-tools"><input id="search-records" class="text-input" type="search" placeholder="Buscar em todos os registros..." aria-label="Buscar nos registros"><select id="filter-field" class="select-input" aria-label="Filtrar por campo"><option value="">Todos os campos</option></select><input id="filter-value" class="text-input" type="search" placeholder="Valor do filtro" aria-label="Valor do filtro"><select id="sort-records" class="select-input" aria-label="Ordenar registros"><option value="">Ordenar registros</option></select><button id="clear-filters" class="secondary-button clear-filters" type="button">Limpar</button></div>
+                <div class="table-wrap">
+                    <table id="data-table">
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="mobile-records" class="mobile-records" aria-label="Registros em cartões"></div>
+                <div class="table-footer">
+                    <span id="record-count">0 registros</span>
+                    <button id="add-record" class="add-record-button" type="button"><span>+</span> Novo registro</button>
+                </div>
+                <div id="data-summary" class="data-summary"></div>
+            </section>
+
+            <section class="tip-banner" id="how-it-works">
+                <span class="tip-symbol">✦</span>
+                <div><strong>Uma dica para começar</strong><p>Campos curtos e objetivos deixam seus dados mais fáceis de ler e exportar.</p></div>
+            </section>
+            <footer><span>Integra Dados. <b>Organização inteligente para a gestão pública.</b></span><span>Seus dados ficam neste navegador.</span></footer>
+        </main>
+    </div>
+    <aside id="profile-panel" class="profile-panel" aria-label="Configurações do perfil" aria-hidden="true">
+        <div class="profile-panel-header"><div><p class="section-kicker">Conta</p><h2>Seu perfil</h2></div><button id="close-profile" class="close-button" type="button" aria-label="Fechar configurações">×</button></div>
+        <div class="profile-identity"><span class="profile-avatar">JD</span><div><strong>Ambiente institucional</strong><small>Área de trabalho</small></div></div>
+        <div class="profile-section"><p class="profile-label">Preferências</p><button id="theme-toggle" class="settings-row" type="button"><span class="settings-icon">◐</span><span><strong>Aparência</strong><small>Alternar tema claro e escuro</small></span><b>›</b></button><button id="profile-undo" class="settings-row" type="button"><span class="settings-icon">↶</span><span><strong>Desfazer alteração</strong><small>Voltar ao último estado salvo</small></span><b>›</b></button><button id="profile-redo" class="settings-row" type="button"><span class="settings-icon">↷</span><span><strong>Refazer alteração</strong><small>Reaplicar o último passo desfeito</small></span><b>›</b></button></div>
+        <div class="profile-section"><p class="profile-label">Workspace atual</p><label class="field-label" for="profile-workspace">Selecionar workspace</label><select id="profile-workspace" class="select-input"></select><div class="profile-actions"><button id="profile-new-workspace" class="secondary-button" type="button">+ Novo workspace</button><button id="profile-delete-workspace" class="secondary-button danger-button" type="button">Excluir</button></div></div>
+        <div class="profile-footnote"><span>⌁</span><p>As alterações são salvas automaticamente neste navegador.</p></div>
+    </aside>
+    <div id="profile-backdrop" class="profile-backdrop"></div>
+    <div id="action-modal" class="action-modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-symbol">✦</div>
+            <h2 id="modal-title">Confirmar ação</h2>
+            <p id="modal-message"></p>
+            <label id="modal-input-label" class="field-label modal-input-label" for="modal-input">Nome</label>
+            <input id="modal-input" class="text-input modal-input" type="text" maxlength="45">
+            <label id="modal-options-label" class="field-label modal-options-label" for="modal-options">Opções da lista</label>
+            <input id="modal-options" class="text-input modal-options-input" type="text" placeholder="Ex.: Pendente, Em andamento, Concluído">
+            <label id="modal-required-label" class="modal-required-label"><input id="modal-required" type="checkbox"><span>Campo obrigatório</span></label>
+            <label id="modal-type-label" class="field-label modal-type-label" for="modal-type">Tipo de dado</label>
+            <select id="modal-type" class="select-input modal-type-input"><option value="text">Texto</option><option value="number">Número</option><option value="date">Data</option><option value="time">Hora</option><option value="datetime-local">Data e hora</option><option value="currency">Moeda</option><option value="percent">Porcentagem</option><option value="email">E-mail</option><option value="tel">Telefone</option><option value="url">URL</option><option value="checkbox">Sim / Não</option><option value="select">Lista de opções</option><option value="textarea">Texto longo</option><option value="file">Arquivo</option><option value="color">Cor</option><option value="location">Localização</option></select>
+            <div class="modal-actions"><button id="modal-cancel" class="secondary-button" type="button">Cancelar</button><button id="modal-confirm" class="primary-button" type="button">Confirmar</button></div>
+        </div>
+    </div>
+    <div id="import-modal" class="action-modal" aria-hidden="true">
+        <div class="modal-card import-preview-card" role="dialog" aria-modal="true" aria-labelledby="import-title"><div class="modal-symbol">↑</div><h2 id="import-title">Confira sua importação</h2><p id="import-message"></p><div id="import-preview" class="import-preview"></div><div class="modal-actions"><button id="cancel-import" class="secondary-button" type="button">Cancelar</button><button id="confirm-import" class="primary-button" type="button">Importar dados</button></div></div>
+    </div>
+    <div id="help-modal" class="action-modal" aria-hidden="true">
+        <div class="modal-card help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+            <div class="modal-symbol">✦</div>
+            <h2 id="help-title">Como funciona</h2>
+            <p>Monte sua tabela em poucos passos e mantenha tudo organizado.</p>
+            <div class="help-steps">
+                <div><span>01</span><p><strong>Dê um nome</strong><small>Identifique sua tabela ou workspace.</small></p></div>
+                <div><span>02</span><p><strong>Crie os campos</strong><small>Escolha o tipo e arraste para reorganizar.</small></p></div>
+                <div><span>03</span><p><strong>Adicione registros</strong><small>Preencha, pesquise, filtre ou duplique dados.</small></p></div>
+                <div><span>04</span><p><strong>Exporte quando quiser</strong><small>Baixe sua tabela em Excel ou PDF.</small></p></div>
+            </div>
+            <div class="modal-actions"><button id="close-help" class="primary-button" type="button">Começar agora</button></div>
+        </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
